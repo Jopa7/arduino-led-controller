@@ -120,12 +120,31 @@ Default LDR thresholds are 150 for darkness and 700 for daylight. Adjust these f
 4. Test each channel with a current-limited supply, calibrate the LDR and verify the lighting modes and automatic cycle.
 5. Secure and insulate all wiring and fit a suitable enclosure.
 
+## Testing & Validation
+
+The controller was manually tested under different operating conditions,
+including normal operation, boundary conditions and unexpected user inputs.
+
+| Test area | Validation performed |
+| --- | --- |
+| Mode selection | Short, prolonged and repeated button presses |
+| Daylight operation | Mode selection and button behaviour while the LEDs are disabled by ambient light |
+| Timer operation | The eight-hour operating period was temporarily reduced to 30 seconds to verify automatic shutdown and possible reactivation before daylight |
+| LDR threshold | Identification of the threshold between daytime and nighttime conditions |
+| Light transitions | Verification of the 2.5-second confirmation delay and behaviour under temporary light changes using a smartphone flashlight |
+| Power consumption | Current draw assessment to determine suitable power supply capacity |
+
+The estimated combined LED current was approximately 560 mA,
+with additional capacity allowed for the controller and power supply headroom.
+
 ### Power and safety
 
 The estimated LED load is around 280 mA per channel (560 mA total), not a recorded measurement. Measure the actual full-load current and allow adequate supply headroom. A 1 A supply may be suitable if its voltage matches the load.
 
 > [!IMPORTANT]
 > Verify the component specifications and keep the Nano GPIO current within its 20 mA per-pin specification. Use a suitable driver or logic-level MOSFET if the transistor requires more base current. Preserve LED current limiting and never connect this circuit directly to mains voltage. The exposed controller is not weatherproof.
+
+
 
 ## References
 
